@@ -1,65 +1,42 @@
 # ********************************************************
 # Name: Kogee Dozier
 # Class: CIS261
-# Lab: Deck of Cards Program
+# Lab: Rectangle Class Program
 # ********************************************************
 
-import random
+class Rectangle:
+    # constructor (__init__) to initialize height and width
+    def __init__(self, height, width):
+        self.height = height
+        self.width = width
 
-class Card:
-    # constructor (__init__) to initialize rank and suit
-    def __init__(self, rank, suit):
-        self.rank = rank
-        self.suit = suit
+    # method to calculate perimeter
+    def calculate_perimeter(self):
+        return 2 * (self.height + self.width)
 
-    # string representation
-    def __str__(self):
-        return f"{self.rank} of {self.suit}"
+    # method to calculate area
+    def calculate_area(self):
+        return self.height * self.width
 
-    # optional: makes lists of cards print nicely
-    def __repr__(self):
-        return str(self)
-
-
-class Deck:
-    # constructor (__init__) to initialize deck as list of Card objects
-    def __init__(self):
-        ranks = ["2", "3", "4", "5", "6", "7", "8", "9", "10",
-                 "J", "Q", "K", "A"]
-        suits = ["Hearts", "Diamonds", "Clubs", "Spades"]
-        self.deck = [Card(rank, suit) for suit in suits for rank in ranks]
-
-    # shuffle the deck
-    def shuffle(self):
-        random.shuffle(self.deck)
-
-    # deal cards
-    def deal(self, num_cards):
-        if num_cards > len(self.deck):
-            raise ValueError("Not enough cards left to deal.")
-        dealt_cards = self.deck[:num_cards]
-        self.deck = self.deck[num_cards:]
-        return dealt_cards
-
-    # count remaining cards
-    def count_cards(self):
-        return len(self.deck)
+    # method to print rectangle details
+    def print_rectangle(self):
+        print(f"Rectangle:")
+        print(f"  Height: {self.height}")
+        print(f"  Width:  {self.width}")
+        print(f"  Perimeter: {self.calculate_perimeter()}")
+        print(f"  Area: {self.calculate_area()}")
 
 
-# Test your Card and Deck classes here
+# Test your Rectangle class here
 def main():
-    deck = Deck()
-    print(f"Created a new deck with {deck.count_cards()} cards.")
+    # Create rectangle object(s)
+    rect1 = Rectangle(5, 10)
+    rect2 = Rectangle(3, 7)
 
-    deck.shuffle()
-    print("Shuffled the deck!")
-
-    dealt = deck.deal(5)
-    print("Dealt 5 cards:")
-    for card in dealt:
-        print(card)
-
-    print(f"Cards left in deck: {deck.count_cards()}")
+    # Test all methods
+    rect1.print_rectangle()
+    print()
+    rect2.print_rectangle()
 
 
 if __name__ == "__main__":
