@@ -1,57 +1,65 @@
-#********************************************************
-# Name: [kogee dozier]
-# Class: [CIS261]
-# Lab: lab invoice line item calculator
-#!/usr/bin/env python3
+# ********************************************************
+# Name: Kogee Dozier
+# Class: CIS261
+# Lab: Deck of Cards Program
+# ********************************************************
 
-def get_price():
-    """Get and validate a price from user input"""
-    while True:
-        try:
-            price = float(input("Enter price: "))
-            if price <= 0:
-                print("Price must be greater than 0.")
-            else:
-                return price
-        except ValueError:
-            print("Invalid input. Please enter a valid number.")
+import random
 
+class Card:
+    # constructor (__init__) to initialize rank and suit
+    def __init__(self, rank, suit):
+        self.rank = rank
+        self.suit = suit
 
-def get_quantity():
-    """Get and validate a quantity from user input"""
-    while True:
-        try:
-            qty = int(input("Enter quantity: "))
-            if qty <= 0:
-                print("Quantity must be greater than 0.")
-            else:
-                return qty
-        except ValueError:
-            print("Invalid input. Please enter a whole number.")
+    # string representation
+    def __str__(self):
+        return f"{self.rank} of {self.suit}"
+
+    # optional: makes lists of cards print nicely
+    def __repr__(self):
+        return str(self)
 
 
+class Deck:
+    # constructor (__init__) to initialize deck as list of Card objects
+    def __init__(self):
+        ranks = ["2", "3", "4", "5", "6", "7", "8", "9", "10",
+                 "J", "Q", "K", "A"]
+        suits = ["Hearts", "Diamonds", "Clubs", "Spades"]
+        self.deck = [Card(rank, suit) for suit in suits for rank in ranks]
+
+    # shuffle the deck
+    def shuffle(self):
+        random.shuffle(self.deck)
+
+    # deal cards
+    def deal(self, num_cards):
+        if num_cards > len(self.deck):
+            raise ValueError("Not enough cards left to deal.")
+        dealt_cards = self.deck[:num_cards]
+        self.deck = self.deck[num_cards:]
+        return dealt_cards
+
+    # count remaining cards
+    def count_cards(self):
+        return len(self.deck)
+
+
+# Test your Card and Deck classes here
 def main():
-    print("The Invoice Line Item Calculator\n")
+    deck = Deck()
+    print(f"Created a new deck with {deck.count_cards()} cards.")
 
-    while True:
-        # Get inputs
-        price = get_price()
-        quantity = get_quantity()
+    deck.shuffle()
+    print("Shuffled the deck!")
 
-        # Calculate total
-        total = price * quantity
+    dealt = deck.deal(5)
+    print("Dealt 5 cards:")
+    for card in dealt:
+        print(card)
 
-        # Display results
-        print(f"PRICE:    {price:.2f}")
-        print(f"QUANTITY: {quantity}")
-        print(f"TOTAL:    {total:.2f}\n")
-
-        # Ask user if they want to continue
-        again = input("Enter another line item? (y/n): ").strip().lower()
-        if again != "y":
-            break
-
-    print("\nBye!")
+    print(f"Cards left in deck: {deck.count_cards()}")
 
 
 if __name__ == "__main__":
